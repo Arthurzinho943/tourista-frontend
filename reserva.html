@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Atendimento</p><h1>Reservas</h1><p class="meta">Registrar, repassar o excedente, remarcar e cancelar.</p></div></header>
+
+    <div class="cartao" id="formulario">
+      <h2>Nova reserva</h2>
+      <div class="grade">
+        <label>Passeio <select id="passeio"></select></label>
+        <label>Parada de embarque <select id="parada"></select></label>
+        <label>Assentos <input id="qtd" type="number" min="1" value="1"></label>
+        <label>Canal de venda
+          <select id="canal">
+            <option value="BALCAO_PROPRIO">Balcão próprio</option>
+            <option value="PARCEIRO_REVENDEDOR">Parceiro revendedor</option>
+            <option value="MENSAGEM">Mensagem</option>
+            <option value="REDE_SOCIAL">Rede social</option>
+          </select>
+        </label>
+        <label id="rotuloVendedor">Atendente <select id="vendedor"></select></label>
+      </div>
+      <p id="resumo" class="origem" style="margin-top:12px;"></p>
+
+      <h2 style="margin-top:16px;">Turista</h2>
+      <div class="grade">
+        <label>Documento <input id="documento" placeholder="Digite e saia do campo para buscar"></label>
+        <label>Nome completo <input id="nomeTurista"></label>
+        <label>Telefone <input id="telefone"></label>
+        <label>E-mail <input id="email" type="email"></label>
+      </div>
+      <label style="margin-top:12px;">Observações operacionais <textarea id="observacoes" placeholder="Ex.: embarque na recepção 2, cadeirinha de criança"></textarea></label>
+
+      <div class="cartao aviso" id="caixaRepasse" style="display:none; margin-top:16px;">
+        <h2>Atendimento excedente via empresa parceira</h2>
+        <p class="origem">O passeio próprio está sem assentos suficientes. A reserva pode ser repassada: o turista paga o valor de tabela e o operador registra o custo do repasse.</p>
+        <div class="linha">
+          <label><span><input id="repassar" type="checkbox" style="min-width:0;"> Repassar para empresa parceira</span></label>
+          <label>Empresa <select id="empresa"></select></label>
+          <label>Custo do repasse (R$) <input id="custo" type="number" min="0" step="0.01"></label>
+        </div>
+      </div>
+
+      <p style="margin-top:16px;"><button onclick="salvarReserva()">Registrar reserva</button></p>
+    </div>
+
+    <div class="cartao aviso" id="caixaRemarcar" style="display:none;">
+      <h2>Remarcar reserva <span id="remarcarNum"></span></h2>
+      <p class="origem">A própria reserva vai para outro passeio com status REMARCADA. Número, turista, canal e pagamento continuam os mesmos.</p>
+      <div class="linha">
+        <label>Novo passeio <select id="novoPasseio"></select></label>
+        <label>Nova parada <select id="novaParada"></select></label>
+        <button onclick="confirmarRemarcacao()">Remarcar</button>
+        <button class="secundario" onclick="document.getElementById('caixaRemarcar').style.display='none'">Fechar</button>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <div class="linha">
+        <label>Buscar <input id="busca" placeholder="Número, turista ou passeio"></label>
+        <label>Status
+          <select id="filtroStatus"><option value="">Todos</option><option>CONFIRMADA</option><option>EMBARCADA</option><option>NAO_COMPARECEU</option><option>REMARCADA</option><option>CANCELADA</option></select>
+        </label>
+        <label><span><input id="soCancelados" type="checkbox" style="min-width:0;"> Só de passeios cancelados</span></label>
+      </div>
+      <div class="tabela-rolagem" style="margin-top:12px;">
+        <table>
+          <thead><tr><th>Nº</th><th>Turista</th><th>Passeio</th><th>Canal</th><th class="numero">Assentos</th><th class="numero">Valor</th><th>Status</th><th>Pagamento</th><th>Ações</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/reserva.js"></script>
+</body>
+</html>

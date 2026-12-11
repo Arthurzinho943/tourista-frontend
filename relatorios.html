@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Operador</p><h1>Relatórios</h1><p class="meta">Calculados a partir dos registros, sem digitação extra.</p></div></header>
+
+    <div class="cartao">
+      <div class="linha">
+        <label>Passeios de <input id="de" type="date"></label>
+        <label>até <input id="ate" type="date"></label>
+        <button class="secundario" onclick="document.getElementById('de').value=''; document.getElementById('ate').value=''; atualizar();">Todo o período</button>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h2>Demonstrativo de divisão de valores</h2>
+      <div class="grade" id="demonstrativo"></div>
+    </div>
+
+    <div class="grade">
+      <div class="cartao tabela-rolagem">
+        <h2>Ocupação e receita por passeio</h2>
+        <table><thead><tr><th>Passeio</th><th>Data</th><th>Ocupação</th><th class="numero">Receita</th></tr></thead><tbody id="ocupacao"></tbody></table>
+      </div>
+      <div class="cartao tabela-rolagem">
+        <h2>Não comparecimento por canal</h2>
+        <p class="origem">Só reservas de passeios já realizados.</p>
+        <table><thead><tr><th>Canal</th><th class="numero">Reservas</th><th class="numero">Faltas</th><th class="numero">Índice</th></tr></thead><tbody id="faltas"></tbody></table>
+      </div>
+    </div>
+
+    <div class="cartao tabela-rolagem" id="comissao">
+      <h2>Relatório de repasse: comissão por parceiro</h2>
+      <div class="linha" style="margin-bottom:12px;">
+        <label>Ver como parceiro <select id="parceiro"></select></label>
+      </div>
+      <table><thead><tr><th>Parceiro</th><th>Estabelecimento</th><th class="numero">%</th><th class="numero">Reservas</th><th class="numero">Vendido</th><th class="numero">Comissão</th></tr></thead><tbody id="comissoes"></tbody></table>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/relatorios.js"></script>
+</body>
+</html>

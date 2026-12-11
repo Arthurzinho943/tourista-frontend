@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disponibilidade · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Atendimento</p><h1>Disponibilidade</h1><p class="meta">Assentos livres em tempo real, iguais para todos os canais de venda.</p></div></header>
+
+    <div class="linha" style="margin-bottom:20px;">
+      <label>Passeio <input id="busca" type="search" placeholder="Buscar pelo nome"></label>
+      <label>A partir de <input id="aPartir" type="date"></label>
+      <label>Vagas
+        <select id="filtroVagas"><option value="">Todos</option><option value="vagas">Com vagas</option><option value="lotado">Lotados</option></select>
+      </label>
+    </div>
+    <p class="contagem"><span id="contagem" role="status" aria-live="polite"></span><span id="atualizado"></span></p>
+    <div id="lista" class="quadro"></div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/disponibilidade.js"></script>
+</body>
+</html>

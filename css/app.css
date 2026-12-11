@@ -1,0 +1,188 @@
+:root {
+  --fundo: #F4F4F4;
+  --caixa: #FFFFFF;
+  --texto: #222222;
+  --borda: #CCCCCC;
+  --cor: #0B5563;
+  --cor-escura: #083F49;
+  --verde: #2E7D32;
+  --amarelo: #A66300;
+  --vermelho: #C62828;
+}
+
+:root[data-theme="dark"] {
+  --fundo: #1E1E1E;
+  --caixa: #2A2A2A;
+  --texto: #EEEEEE;
+  --borda: #555555;
+  --cor: #5FB3C2;
+  --cor-escura: #8CCAD6;
+  --verde: #81C784;
+  --amarelo: #FFB74D;
+  --vermelho: #EF9A9A;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 Arial, Helvetica, sans-serif; }
+a { color: var(--cor); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 10px; top: 10px; background: var(--caixa); padding: 6px; }
+
+.sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 220px; background: var(--cor); color: #fff; overflow-y: auto; }
+.barra-topo { padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+.marca { color: #fff; font-size: 20px; font-weight: bold; text-decoration: none; }
+.menu-botao { display: none; }
+.menu-corpo { padding: 0 16px 16px; }
+.grupo { margin: 16px 0 4px; font-weight: bold; }
+.sidebar nav a { display: block; padding: 4px 0 4px 10px; color: #fff; }
+.nav-link.active { font-weight: bold; text-decoration: none; border-left: 4px solid #fff; padding-left: 6px; }
+.rodape-lateral { margin-top: 20px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .3); }
+.usuario { margin-bottom: 8px; }
+.rodape-lateral button { display: block; margin: 6px 0; background: none; border: 0; padding: 0; color: #fff; font: inherit; text-decoration: underline; cursor: pointer; }
+
+main { margin-left: 220px; padding: 20px 30px 50px; max-width: 1300px; }
+.cabecalho { border-bottom: 2px solid var(--cor); margin-bottom: 20px; padding-bottom: 10px; }
+.area { margin: 0; font-weight: bold; }
+h1 { margin: 4px 0; font-size: 26px; color: var(--cor); }
+h2 { margin: 0 0 12px; font-size: 18px; color: var(--cor); }
+h3 { margin: 0; font-size: 16px; }
+.meta { margin: 4px 0 0; }
+p.origem { margin: 0 0 10px; }
+
+.cartao { background: var(--caixa); border: 1px solid var(--borda); padding: 16px; margin-bottom: 16px; }
+.cartao.aviso { border-color: var(--amarelo); border-width: 2px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.linha { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+
+main label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; font-size: 14px; }
+main input, main select, main textarea { font: inherit; padding: 6px; border: 1px solid var(--borda); background: var(--caixa); color: var(--texto); min-width: 160px; }
+main textarea { width: 100%; min-height: 70px; }
+main input[type="checkbox"] { min-width: 0; margin-right: 6px; }
+
+main button, .botao { display: inline-block; font: inherit; font-weight: bold; padding: 7px 14px; border: 1px solid var(--cor); background: var(--cor); color: #fff; cursor: pointer; text-decoration: none; text-align: center; }
+main button:hover, .botao:hover { background: var(--cor-escura); }
+main button.secundario, .botao.secundario { background: var(--caixa); color: var(--cor); }
+main button.perigo, .botao.perigo { background: var(--caixa); color: var(--vermelho); border-color: var(--vermelho); }
+main button.pequeno, .botao.pequeno { padding: 3px 8px; font-size: 13px; margin: 2px 4px 2px 0; }
+main button:disabled { background: var(--borda); border-color: var(--borda); color: var(--texto); cursor: not-allowed; }
+
+.status { font-weight: bold; color: var(--cor); }
+.status.CONFIRMADO, .status.REALIZADO, .status.EMBARCADA, .status.QUITADA, .status.CONFIRMADA { color: var(--verde); }
+.status.LOTADO, .status.ESCALADO, .status.SINALIZADA, .status.REMARCADA, .status.PENDENTE, .status.PROGRAMADO { color: var(--amarelo); }
+.status.CANCELADO, .status.CANCELADA, .status.NAO_COMPARECEU, .status.REEMBOLSADA { color: var(--vermelho); }
+
+.tabela-rolagem { overflow-x: auto; }
+main table { width: 100%; border-collapse: collapse; background: var(--caixa); }
+main th, main td { border: 1px solid var(--borda); padding: 6px 8px; text-align: left; vertical-align: middle; }
+main th { background: var(--cor); color: #fff; }
+main .numero { text-align: right; }
+.com-foto { display: flex; align-items: center; gap: 8px; }
+.com-foto img { width: 60px; height: 40px; object-fit: cover; }
+
+.assentos .barra { display: inline-block; width: 90px; height: 10px; border: 1px solid var(--borda); vertical-align: middle; margin-right: 6px; }
+.assentos .barra i { display: block; height: 100%; background: var(--cor); }
+.assentos.cheio .barra i { background: var(--vermelho); }
+
+.contagem { display: flex; justify-content: space-between; margin: 0 0 10px; }
+.quadro { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.partida { background: var(--caixa); border: 1px solid var(--borda); }
+.partida img { width: 100%; height: 170px; object-fit: cover; }
+.partida .corpo { padding: 12px; }
+.partida .corpo p { margin: 4px 0; }
+.partida .nome { margin: 0 0 6px; font-size: 18px; color: var(--cor); }
+.vagas-livres { font-weight: bold; color: var(--verde); }
+.vagas-livres.zero { color: var(--vermelho); }
+.preco { font-size: 18px; font-weight: bold; }
+.vazio { padding: 20px; }
+
+.abas { margin-bottom: 16px; border-bottom: 2px solid var(--cor); }
+.abas button, .abas button:hover { background: var(--caixa); color: var(--cor); margin-right: 4px; margin-bottom: -2px; }
+.abas button.ativa { background: var(--cor); color: #fff; }
+
+.numero-grande { font-size: 24px; font-weight: bold; }
+.indicador.destaque .numero-grande { color: var(--cor); }
+
+#mensagem { position: fixed; right: 20px; bottom: 20px; max-width: 360px; padding: 12px; background: var(--cor); color: #fff; font-weight: bold; display: none; }
+#mensagem.ok, #mensagem.erro { display: block; }
+#mensagem.erro { background: var(--vermelho); }
+
+.embarque { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+.embarque-lado .cartao { margin-bottom: 16px; }
+.capa img { width: 100%; height: 180px; object-fit: cover; margin-bottom: 10px; }
+.capa select { width: 100%; }
+.capa label { margin-bottom: 8px; }
+.conexao { font-weight: bold; color: var(--verde); margin-bottom: 8px; }
+.conexao.offline { color: var(--amarelo); }
+#lista h2 { margin-top: 18px; font-size: 16px; }
+#lista h2:first-child { margin-top: 0; }
+.passageiro { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--borda); }
+.passageiro:last-child { border-bottom: 0; }
+
+.comprovante { background: var(--caixa); border: 1px solid var(--borda); max-width: 700px; }
+.comprovante > img { width: 100%; height: 180px; object-fit: cover; }
+.comprovante .dentro { padding: 20px; }
+.comprovante dl { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); padding: 12px 0; }
+.comprovante dt { font-weight: bold; }
+.comprovante dd { margin: 0; }
+
+dialog { width: min(560px, calc(100% - 30px)); border: 2px solid var(--cor); background: var(--caixa); color: var(--texto); padding: 20px; }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; }
+.eyebrow { font-weight: bold; margin: 12px 0 4px; }
+.dialog-top .eyebrow { margin: 0; }
+.icon-button { background: none; border: 0; font-size: 22px; cursor: pointer; color: var(--texto); }
+.detail-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.detail-list dt { font-weight: bold; }
+.detail-list dd { margin: 0; }
+.dialog-done { width: 100%; margin-top: 16px; }
+
+.capa-inicio { width: 100%; height: 220px; object-fit: cover; margin-bottom: 16px; }
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.areas .cartao > img { width: 100%; height: 130px; object-fit: cover; margin-bottom: 10px; }
+.areas ul { margin: 0; padding-left: 20px; }
+.areas li { margin: 4px 0; }
+
+.tela-login main { margin: 0 auto; max-width: 420px; padding: 30px 16px; }
+.tela-login .capa-login { width: 100%; height: 160px; object-fit: cover; margin-bottom: 16px; }
+.login-caixa input { width: 100%; }
+.login-caixa button { width: 100%; margin-top: 6px; }
+.login-caixa label { margin-bottom: 10px; }
+.login-erro { color: var(--vermelho); font-weight: bold; }
+.login-demo ul { padding-left: 20px; }
+.login-demo li { margin: 6px 0; }
+.conta { background: none; border: 0; padding: 0; color: var(--cor); font: inherit; font-weight: bold; text-decoration: underline; cursor: pointer; }
+
+@media print {
+  .sidebar, .nao-imprimir, #mensagem { display: none !important; }
+  main { margin: 0; padding: 0; }
+}
+
+@media (max-width: 860px) {
+  .sidebar { position: static; width: auto; }
+  .barra-topo { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+  .menu-botao { display: inline-block; background: #fff; color: var(--cor); border: 0; padding: 6px 12px; font: inherit; font-weight: bold; cursor: pointer; }
+  .menu-corpo { display: none; }
+  .sidebar.aberto .menu-corpo { display: block; }
+  .sidebar nav a { padding: 8px 0 8px 10px; }
+  main { margin-left: 0; padding: 16px; }
+  .areas { grid-template-columns: 1fr; }
+  .embarque { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  main input, main select, main textarea { width: 100%; min-width: 0; padding: 10px; }
+  main button, .botao { padding: 10px 14px; }
+  .linha > label, .linha > button { flex: 1 1 100%; }
+  .grade { grid-template-columns: 1fr; }
+  main table thead { display: none; }
+  main table, main tbody, main tr, main td { display: block; width: 100%; }
+  main tr { border: 1px solid var(--borda); margin-bottom: 10px; }
+  main td { border: 0; border-bottom: 1px solid var(--borda); }
+  main td::before { content: attr(data-label) ": "; font-weight: bold; }
+  main td.numero { text-align: left; }
+  main td[data-label=""]::before { content: ""; }
+  .passageiro { flex-direction: column; align-items: flex-start; }
+  .comprovante dl { grid-template-columns: 1fr; }
+  .detail-list { grid-template-columns: 1fr; }
+}

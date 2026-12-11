@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamentos · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Atendimento</p><h1>Pagamentos</h1><p class="meta">Registrar o sinal e o pagamento das reservas. A situação de pagamento não bloqueia o assento.</p></div></header>
+
+    <div class="cartao">
+      <div class="linha">
+        <label>Número da reserva <input id="numero" type="number" min="1"></label>
+        <button onclick="abrir(Number(document.getElementById('numero').value))">Abrir</button>
+      </div>
+    </div>
+
+    <div class="cartao" id="detalhe" style="display:none;">
+      <div id="resumo"></div>
+      <div class="grade" style="margin-top:16px;">
+        <div>
+          <h2>Registrar sinal</h2>
+          <div class="linha">
+            <label>Tipo
+              <select id="tipoSinal"><option value="PERCENTUAL">Percentual (%)</option><option value="FIXO">Fixo (R$)</option></select>
+            </label>
+            <label>Valor <input id="valorSinal" type="number" min="0" step="0.01" value="30"></label>
+            <button onclick="registrarSinal()">Registrar sinal</button>
+          </div>
+        </div>
+        <div>
+          <h2>Registrar pagamento</h2>
+          <div class="linha">
+            <label>Valor pago (R$) <input id="valorPago" type="number" min="0" step="0.01"></label>
+            <button onclick="registrarPagamento()">Registrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cartao tabela-rolagem">
+      <h2>Reservas com saldo a receber</h2>
+      <table>
+        <thead><tr><th>Nº</th><th>Turista</th><th>Passeio</th><th class="numero">Total</th><th class="numero">Pago</th><th class="numero">Saldo</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="pendentes"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagamento.js"></script>
+</body>
+</html>

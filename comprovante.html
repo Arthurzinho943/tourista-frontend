@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprovante de reserva · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <div class="nao-imprimir">
+      <header class="cabecalho"><div><p class="area">Atendimento</p><h1>Comprovante de reserva</h1><p class="meta">Enviado ao turista como notificação de confirmação.</p></div></header>
+      <div class="cartao">
+        <div class="linha">
+          <label>Número da reserva <input id="numero" type="number" min="1"></label>
+          <button onclick="mostrar(Number(document.getElementById('numero').value))">Ver comprovante</button>
+          <button class="secundario" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </div>
+    <div class="comprovante" id="comprovante" style="display:none;"></div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/comprovante.js"></script>
+</body>
+</html>

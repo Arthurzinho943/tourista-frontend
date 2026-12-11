@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastros · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Operador</p><h1>Cadastros</h1><p class="meta">Usuários do sistema, guias turísticos, veículos e empresas parceiras.</p></div></header>
+
+    <div class="abas">
+      <button data-aba="usuarios" class="ativa">Usuários</button>
+      <button data-aba="guias">Guias turísticos</button>
+      <button data-aba="veiculos">Veículos</button>
+      <button data-aba="empresas">Empresas parceiras</button>
+    </div>
+    <section id="usuarios" class="aba">
+      <div class="cartao">
+        <h2>Novo usuário</h2>
+        <div class="linha">
+          <label>Nome <input id="uNome"></label>
+          <label>E-mail <input id="uEmail" type="email"></label>
+          <label>Telefone <input id="uTelefone"></label>
+          <label>Perfil
+            <select id="uPerfil">
+              <option value="ATENDENTE">Atendente</option>
+              <option value="CONDUTOR">Condutor</option>
+              <option value="PARCEIRO_REVENDEDOR">Parceiro revendedor</option>
+            </select>
+          </label>
+        </div>
+        <div class="linha" id="camposAtendente" style="margin-top:12px;">
+          <label>Data de admissão <input id="uAdmissao" type="date"></label>
+        </div>
+        <div class="linha" id="camposCondutor" style="margin-top:12px; display:none;">
+          <label>Número da CNH (11 dígitos) <input id="uCnh" maxlength="11"></label>
+          <label>Categoria <select id="uCategoria"><option>B</option><option>C</option><option selected>D</option><option>E</option><option>AD</option><option>AE</option></select></label>
+          <label>Validade da CNH <input id="uValidade" type="date"></label>
+        </div>
+        <div class="linha" id="camposParceiro" style="margin-top:12px; display:none;">
+          <label>Estabelecimento <input id="uEstabelecimento"></label>
+          <label>Comissão (%) <input id="uComissao" type="number" min="0" max="100" step="0.5"></label>
+        </div>
+        <p style="margin-top:16px;"><button onclick="salvarUsuario()">Salvar usuário</button></p>
+      </div>
+      <div class="cartao">
+        <div class="linha"><label>Filtrar perfil
+          <select id="filtroPerfil"><option value="">Todos</option><option value="ATENDENTE">Atendente</option><option value="CONDUTOR">Condutor</option><option value="PARCEIRO_REVENDEDOR">Parceiro revendedor</option></select>
+        </label></div>
+        <div class="tabela-rolagem" style="margin-top:12px;">
+          <table><thead><tr><th>Cód.</th><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Detalhe</th><th>Situação</th><th></th></tr></thead><tbody id="listaUsuarios"></tbody></table>
+        </div>
+      </div>
+    </section>
+    <section id="guias" class="aba" style="display:none;">
+      <div class="cartao">
+        <h2>Novo guia turístico</h2>
+        <div class="linha">
+          <label>Nome <input id="gNome"></label>
+          <label>Telefone <input id="gTelefone"></label>
+          <label>Idioma <input id="gIdioma" value="Português"></label>
+          <button onclick="salvarGuia()">Salvar guia</button>
+        </div>
+      </div>
+      <div class="cartao tabela-rolagem">
+        <table><thead><tr><th>Cód.</th><th>Nome</th><th>Telefone</th><th>Idioma</th><th class="numero">Passeios</th></tr></thead><tbody id="listaGuias"></tbody></table>
+      </div>
+    </section>
+    <section id="veiculos" class="aba" style="display:none;">
+      <div class="cartao">
+        <h2>Novo veículo</h2>
+        <div class="linha">
+          <label>Placa (7 caracteres) <input id="vPlaca" maxlength="7"></label>
+          <label>Modelo <input id="vModelo"></label>
+          <label>Tipo
+            <select id="vTipo"><option>VAN</option><option>MICRO_ONIBUS</option><option>ONIBUS</option><option>BUGGY</option><option>LANCHA</option><option>CATAMARA</option></select>
+          </label>
+          <label>Assentos <input id="vAssentos" type="number" min="1"></label>
+          <button onclick="salvarVeiculo()">Salvar veículo</button>
+        </div>
+      </div>
+      <div class="cartao tabela-rolagem">
+        <table><thead><tr><th>Placa</th><th>Modelo</th><th>Tipo</th><th class="numero">Assentos</th></tr></thead><tbody id="listaVeiculos"></tbody></table>
+      </div>
+    </section>
+    <section id="empresas" class="aba" style="display:none;">
+      <div class="cartao">
+        <h2>Nova empresa parceira</h2>
+        <div class="linha">
+          <label>Nome <input id="eNome"></label>
+          <label>CNPJ (14 dígitos) <input id="eCnpj" maxlength="14"></label>
+          <label>Telefone <input id="eTelefone"></label>
+          <button onclick="salvarEmpresa()">Salvar empresa</button>
+        </div>
+      </div>
+      <div class="cartao tabela-rolagem">
+        <table><thead><tr><th>Cód.</th><th>Nome</th><th>CNPJ</th><th>Telefone</th></tr></thead><tbody id="listaEmpresas"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/cadastros.js"></script>
+</body>
+</html>

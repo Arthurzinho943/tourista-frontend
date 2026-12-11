@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escala · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Operador</p><h1>Escala de veículo e condutor</h1><p class="meta">Alocar o veículo e escalar o condutor sem conflito de horário.</p></div></header>
+
+    <div class="cartao">
+      <label>Passeio <select id="passeio"></select></label>
+      <div id="situacao" style="margin-top:16px;"></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Nova escala</h2>
+      <p class="origem">Só dá para escolher veículos e condutores livres na janela do passeio (partida até o término, mais o tempo de deslocamento). Os indisponíveis aparecem com o motivo.</p>
+      <div class="linha">
+        <label>Veículo <select id="veiculo"></select></label>
+        <label>Condutor <select id="condutor"></select></label>
+        <button onclick="escalar()">Escalar</button>
+      </div>
+    </div>
+
+    <div class="cartao tabela-rolagem">
+      <h2>Histórico de alocação e escala deste passeio</h2>
+      <table>
+        <thead><tr><th>Recurso</th><th>Quem / qual</th><th>Início</th><th>Liberação</th></tr></thead>
+        <tbody id="historico"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/escala.js"></script>
+</body>
+</html>

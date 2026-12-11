@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embarque · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><p class="area">Condutor</p><h1>Embarque</h1><p class="meta">Lista de passageiros por parada, com presença e pagamento no embarque.</p></header>
+
+    <div class="embarque">
+      <div class="embarque-lado">
+        <div class="cartao capa">
+          <img id="fotoPasseio" src="img/login.jpg" alt="">
+          <div class="dentro">
+            <div id="conexao" class="conexao"></div>
+            <label>Condutor <select id="condutor"></select></label>
+            <label>Passeio <select id="passeio"></select></label>
+            <p id="infoPasseio"></p>
+          </div>
+        </div>
+        <div class="cartao fechamento">
+          <p id="contagem"></p>
+          <div class="linha">
+            <button class="secundario" onclick="sincronizar()">Sincronizar</button>
+            <button id="botaoFinalizar" onclick="finalizar()">Finalizar passeio</button>
+          </div>
+        </div>
+      </div>
+      <section class="cartao" id="lista"></section>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/embarque.js"></script>
+</body>
+</html>

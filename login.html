@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="tela-login">
+  <main>
+    <img class="capa-login" src="img/login.jpg" alt="Piscinas naturais de Porto de Galinhas">
+    <h1>TOURISTA</h1>
+    <p>Sistema de gestão de passeios turísticos.</p>
+
+    <form id="formLogin" class="cartao login-caixa" novalidate>
+      <h2>Entrar</h2>
+      <label>E-mail <input id="email" type="email" autocomplete="username" required></label>
+      <label>Senha <input id="senha" type="password" autocomplete="current-password" required></label>
+      <p id="erro" class="login-erro" role="alert" hidden></p>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <section class="cartao login-demo">
+      <h2>Contas de demonstração</h2>
+      <p>Dados fictícios. Clique no perfil para preencher.</p>
+      <ul id="contas"></ul>
+    </section>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

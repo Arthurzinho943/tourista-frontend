@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passeios · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Operador</p><h1>Passeios</h1><p class="meta">Cadastrar, abrir vendas, confirmar, cancelar e monitorar a ocupação.</p></div></header>
+
+    <div class="cartao">
+      <div class="linha">
+        <label>Status
+          <select id="filtroStatus">
+            <option value="">Todos</option>
+            <option>PROGRAMADO</option><option>ABERTO</option><option>LOTADO</option><option>ESCALADO</option>
+            <option>CONFIRMADO</option><option>REALIZADO</option><option>CANCELADO</option>
+          </select>
+        </label>
+        <label>Tipo
+          <select id="filtroTipo">
+            <option value="">Todos</option><option>TERRESTRE</option><option>NAUTICO</option><option>MISTO</option>
+          </select>
+        </label>
+        <label>Ordenar por
+          <select id="ordem">
+            <option value="data">Data</option>
+            <option value="ocupacao">Menor ocupação primeiro</option>
+          </select>
+        </label>
+        <button onclick="document.getElementById('formulario').scrollIntoView()">Novo passeio</button>
+      </div>
+    </div>
+
+    <div class="cartao tabela-rolagem">
+      <table>
+        <thead>
+          <tr><th>Cód.</th><th>Passeio</th><th>Data</th><th>Partida</th><th>Status</th><th>Ocupação</th><th class="numero">Preço</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+
+    <dialog id="detalhe" aria-labelledby="detalheTitulo">
+      <div class="dialog-top"><span class="eyebrow">Detalhes do passeio</span><button class="icon-button" type="button" aria-label="Fechar detalhes" onclick="document.getElementById('detalhe').close()">×</button></div>
+      <div id="detalheConteudo"></div>
+      <button class="button primary dialog-done" type="button" onclick="document.getElementById('detalhe').close()">Voltar aos passeios</button>
+    </dialog>
+
+    <div class="cartao" id="formulario">
+      <h2>Novo passeio</h2>
+      <div class="grade">
+        <label>Nome <input id="nome" placeholder="Ex.: Praia dos Carneiros"></label>
+        <label>Tipo
+          <select id="tipo"><option>TERRESTRE</option><option>NAUTICO</option><option>MISTO</option></select>
+        </label>
+        <label>Data <input id="data" type="date"></label>
+        <label>Horário de partida <input id="partida" type="time"></label>
+        <label>Término previsto <input id="termino" type="time"></label>
+        <label>Capacidade <input id="capacidade" type="number" min="1"></label>
+        <label>Preço por assento (R$) <input id="preco" type="number" min="0" step="0.01"></label>
+        <label>Tempo de deslocamento (min) <input id="deslocamento" type="number" min="0" value="30"></label>
+        <label>Ponto de embarque <input id="embarque"></label>
+        <label>Ponto de desembarque <input id="desembarque"></label>
+        <label>Guia turístico <select id="guia"></select></label>
+      </div>
+      <label style="margin-top:12px;">Regra de cancelamento <textarea id="regra">Reembolso integral até 24h antes do passeio.</textarea></label>
+
+      <h2 style="margin-top:20px;">Roteiro (paradas)</h2>
+      <table>
+        <thead><tr><th>Ordem</th><th>Local</th><th>Horário</th><th></th></tr></thead>
+        <tbody id="paradas"></tbody>
+      </table>
+      <div class="linha" style="margin-top:10px;">
+        <label>Local <input id="paradaLocal"></label>
+        <label>Horário <input id="paradaHorario" type="time"></label>
+        <button class="secundario" onclick="adicionarParada()">Adicionar parada</button>
+      </div>
+
+      <p style="margin-top:20px;"><button onclick="salvarPasseio()">Salvar passeio</button></p>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/passeios.js"></script>
+</body>
+</html>

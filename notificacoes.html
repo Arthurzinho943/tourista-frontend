@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações · TOURISTA</title>
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Navegação"></aside>
+  <main id="conteudo" tabindex="-1">
+    <header class="cabecalho"><div><p class="area">Operador</p><h1>Notificar turistas</h1><p class="meta">Quando um passeio é cancelado, uma notificação vai em bloco para todos os turistas, e a resposta de cada um fica registrada.</p></div></header>
+
+    <div class="cartao">
+      <label>Passeio cancelado <select id="passeio"></select></label>
+    </div>
+
+    <div class="cartao">
+      <h2>Reservas afetadas</h2>
+      <div class="tabela-rolagem">
+        <table><thead><tr><th>Nº</th><th>Turista</th><th>Telefone</th><th class="numero">Assentos</th><th>Status</th></tr></thead><tbody id="afetadas"></tbody></table>
+      </div>
+      <h2 style="margin-top:20px;">Enviar notificação</h2>
+      <div class="linha">
+        <label>Meio
+          <select id="meio"><option value="WHATSAPP">WhatsApp</option><option value="EMAIL">E-mail</option><option value="SMS">SMS</option></select>
+        </label>
+      </div>
+      <label style="margin-top:10px;">Mensagem <textarea id="texto"></textarea></label>
+      <p style="margin-top:12px;"><button id="botaoEnviar" onclick="enviar()">Enviar para todos</button></p>
+    </div>
+
+    <div class="cartao">
+      <h2>Notificações enviadas e respostas</h2>
+      <div id="enviadas"></div>
+    </div>
+  </main>
+  <script src="js/dados.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/notificacoes.js"></script>
+</body>
+</html>
